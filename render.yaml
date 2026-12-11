@@ -1,0 +1,60 @@
+services:
+  - type: web
+    name: confetti-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: CLIENT_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URL
+        sync: false
+      - key: REDIS_HOST
+        sync: false
+      - key: REDIS_PORT
+        sync: false
+      - key: REDIS_PASSWORD
+        sync: false
+      - key: CLOUD_NAME
+        sync: false
+      - key: API_KEY
+        sync: false
+      - key: API_SECRET
+        sync: false
+      - key: FOLDER_NAME
+        value: confetti
+      - key: MAIL_HOST
+        value: smtp.gmail.com
+      - key: MAIL_PORT
+        value: 587
+      - key: MAIL_USER
+        sync: false
+      - key: MAIL_PASS
+        sync: false
+      - key: FIREBASE_APP_TYPE
+        value: service_account
+      - key: FIREBASE_APP_PROJECT_ID
+        sync: false
+      - key: FIREBASE_APP_PRIVATE_KEY_ID
+        sync: false
+      - key: FIREBASE_APP_PRIVATE_KEY
+        sync: false
+      - key: FIREBASE_APP_CLIENT_EMAIL
+        sync: false
+      - key: FIREBASE_APP_CLIENT_ID
+        sync: false
+      - key: FIREBASE_APP_AUTH_URI
+        value: https://accounts.google.com/o/oauth2/auth
+      - key: FIREBASE_APP_TOKEN_URI
+        value: https://oauth2.googleapis.com/token
+      - key: FIREBASE_APP_AUTH_PROVIDER_X509_CERT_URL
+        value: https://www.googleapis.com/oauth2/v1/certs
+      - key: FIREBASE_APP_CLIENT_X509_CERT_URL
+        sync: false
+      - key: FIREBASE_APP_UNIVERSE_DOMAIN
+        value: googleapis.com

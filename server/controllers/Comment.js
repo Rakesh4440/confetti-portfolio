@@ -92,7 +92,7 @@ exports.createComment = async (req, res) => {
                        
                     },
                     data:{
-                        url:`http://localhost:3000/feed/${postId}`
+                        url:`${process.env.CLIENT_URL || "http://localhost:3000"}/feed/${postId}`
                     }
                 }
         

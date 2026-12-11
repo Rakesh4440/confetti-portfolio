@@ -27,7 +27,7 @@ exports.resetPasswordToken=async(req,res)=>{
       new:true
     });
     //create url
-    const url=`http://localhost:3000/update-password/${token}`;
+    const url=`${process.env.CLIENT_URL || "http://localhost:3000"}/update-password/${token}`;
     //send mail with url
     await mailSender(email,"Password Reset Link", passwordChange(url, user.name));
     //return response

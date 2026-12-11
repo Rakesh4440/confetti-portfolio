@@ -42,8 +42,7 @@ app.use(cookieParser());
 //establishing connection between frontend and backend through cors
 app.use(
     cors({
-        origin:process.env.CLIENT_URL || "http://localhost:3000",
-        // origin:"http://localhost:3000",
+        origin:(process.env.CLIENT_URL || "http://localhost:3000").split(",").map(u=>u.trim().replace(/\/$/,"")),
         credentials:true
     })
 );
@@ -79,13 +78,8 @@ app.get("/",(req,res)=>{
     })
 });
 
-// Serve static files from the React app's build directory
-app.use(express.static(path.join(__dirname, '../client/build'))); 
-
-// Default route for serving React's index.html for all non-API requests
-app.get('*', (req, res) => {
-    res.sendFile(path.join(__dirname, '../client/build', 'index.html'));
-});
+// The React app is hosted separately (Vercel), so unknown routes return 404 here
+app.use((req, res) => res.status(404).json({ success:false, message:"Route not found" }));
 
 
 //Activate server

@@ -149,7 +149,7 @@ exports.createPost = async (req, res) => {
                     body: `This confession by ${updatedUser?.username} might be for you `,
                 },
                 data: {
-                    url: `http://localhost:3000/feed/${post._id}`
+                    url: `${process.env.CLIENT_URL || "http://localhost:3000"}/feed/${post._id}`
                 }
             }
 
