@@ -14,7 +14,7 @@ const mailSender=async(email,title,body)=>{
 
     //Send mail
     let info=await transporter.sendMail({
-      from:"Confetti",
+      from: process.env.MAIL_FROM ? `"Confetti" <${process.env.MAIL_FROM}>` : "Confetti",
       to:`${email}`,
       subject:`${title}`,
       html:`${body}`
