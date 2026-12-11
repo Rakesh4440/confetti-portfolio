@@ -8,17 +8,11 @@ const Device = require("../models/Device");
 
 var admin = require("firebase-admin");
 
-if (!admin.apps?.length) {
-    var serviceAccount = require("../configs/firebase-admin-config")
-  
-    admin.initializeApp({
-      credential: admin.credential.cert(serviceAccount),
-    });
-  }
+const firebaseAdmin = require("../configs/firebaseAdmin");
   
 
-const messaging = admin.messaging();
-const db=admin.firestore();
+const messaging = firebaseAdmin.messaging;
+const db = firebaseAdmin.db;
 
 exports.createComment = async (req, res) => {
     try {

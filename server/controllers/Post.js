@@ -5,16 +5,10 @@ const client = require('../configs/client');
 const mongoose=require('mongoose')
 const Device = require("../models/Device");
 var admin = require("firebase-admin");
-if (!admin.apps?.length) {
-    var serviceAccount = require("../configs/firebase-admin-config")
+const firebaseAdmin = require("../configs/firebaseAdmin");
 
-    admin.initializeApp({
-        credential: admin.credential.cert(serviceAccount),
-    });
-}
-
-const messaging = admin.messaging();
-const db = admin.firestore();
+const messaging = firebaseAdmin.messaging;
+const db = firebaseAdmin.db;
 
 exports.createPost = async (req, res) => {
     try {
@@ -443,7 +437,7 @@ exports.getPosts = async (req, res) => {
 
         //store in redis for future gets
         Promise.all(posts?.map(async(post)=>{
-            await client.lpush('posts:ids',post?._id?.toString());
+            await client.lPush('posts:ids',post?._id?.toString());
             await client.set(`post:${post?._id}`,JSON.stringify(post));
         }));
 

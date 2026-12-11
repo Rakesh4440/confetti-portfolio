@@ -3,15 +3,9 @@ const Post = require("../models/Post")
 const User= require("../models/User")
 var admin=require("firebase-admin");
 const client = require('../configs/client');
-if (!admin.apps?.length) {
-    var serviceAccount = require("../configs/firebase-admin-config")
-  
-    admin.initializeApp({
-      credential: admin.credential.cert(serviceAccount),
-    });
-  }
+const firebaseAdmin = require("../configs/firebaseAdmin");
 
-const db=admin.firestore();
+const db = firebaseAdmin.db;
 
 //It was never called 
 exports.getLikes = async(req, res)=> {

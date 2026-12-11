@@ -15,13 +15,7 @@ const welcomeTemplate = require("../mail/templates/newJoining");
 var admin = require("firebase-admin");
 // const getAuth=admin.auth;
 
-if (!admin.apps?.length) {
-    var serviceAccount = require("../configs/firebase-admin-config")
-  
-    admin.initializeApp({
-      credential: admin.credential.cert(serviceAccount),
-    });
-  }
+const firebaseAdmin = require("../configs/firebaseAdmin");
   
 
 
